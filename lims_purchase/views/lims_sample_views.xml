@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright (C) 2025 Open Source Integrators
+     Copyright (C) 2026 Gray Matter Logic (<https://www.graymatterlogic.com>).
+     License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="view_lims_sample_form_inherit_purchase" model="ir.ui.view">
+        <field name="name">lims.sample.form.inherit.purchase</field>
+        <field name="model">lims.sample</field>
+        <field name="inherit_id" ref="lims.lims_sample_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_view_purchase_orders"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-shopping-cart"
+                    invisible="purchase_order_count == 0"
+                >
+                    <field
+                        name="purchase_order_count"
+                        widget="statinfo"
+                        string="Purchase Orders"
+                    />
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='interpretation']" position="after">
+                <page string="Purchase Orders" name="purchase_orders">
+                    <field name="purchase_order_ids">
+                        <list>
+                            <field name="name" />
+                            <field name="partner_id" />
+                            <field name="state" />
+                            <field name="date_order" />
+                            <field name="amount_total" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
